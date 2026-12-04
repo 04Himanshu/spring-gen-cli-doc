@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://spring-gen-cli-doc.vercel.app/sitemap.xml
