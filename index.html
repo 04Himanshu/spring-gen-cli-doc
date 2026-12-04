@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spring-Gen CLI — Documentation &amp; Reference</title>
+  <meta name="description" content="Complete documentation and command reference for spring-gen CLI v0.1.0 — generate production-ready Spring Boot 4 Maven applications on Java 25." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta property="og:title" content="Spring-Gen CLI — Documentation &amp; Reference" />
+  <meta property="og:description" content="Generate production-ready Spring Boot 4 Maven applications on Java 25 with MySQL, Flyway, JWT, Swagger, Docker, and CI." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("spring-gen-theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          ☰
+        </button>
+        <a class="brand" href="#overview">
+          <img src="assets/favicon.svg" alt="spring-gen logo" />
+          <span>spring-gen</span>
+        </a>
+        <span class="version-pill">v0.1.0</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <input id="docSearch" type="search" placeholder="Filter docs..." aria-label="Filter documentation" />
+          <span class="search-shortcut">/</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+          ☀ Light
+        </button>
+        <a class="icon-btn" href="https://github.com/04Himanshu/spring-gen-cli" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="nav-group">
+        <p class="nav-group-title">Getting Started</p>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#overview">Overview</a></li>
+          <li><a class="nav-link" href="#prerequisites">1. Prerequisites</a></li>
+          <li><a class="nav-link" href="#installation">2. Installation</a></li>
+          <li><a class="nav-link" href="#user-guide">3. Step-by-Step Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-group-title">Interactive &amp; Features</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#command-builder">Command Builder</a></li>
+          <li><a class="nav-link" href="#enterprise-flags">4. Enterprise Flags</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-group-title">CLI Reference</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#cmd-root">Root Command</a></li>
+          <li><a class="nav-link" href="#cmd-create">spring-gen create</a></li>
+          <li><a class="nav-link" href="#cmd-deps">spring-gen deps</a></li>
+          <li><a class="nav-link" href="#cmd-install">spring-gen install</a></li>
+          <li><a class="nav-link" href="#cmd-upgrade">spring-gen upgrade</a></li>
+          <li>
+            <a class="nav-link" href="#cmd-template">
+              <span>spring-gen template</span>
+              <span class="badge-phase">Phase 2</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-group-title">Support</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#troubleshooting">6. Troubleshooting</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-content">
+      <div id="searchStatus" class="search-status">
+        <span id="searchCount">Showing matching sections</span>
+        <button id="clearSearch" class="icon-btn" type="button">Clear filter</button>
+      </div>
+
+      <section id="overview" class="hero doc-section" data-title="Overview">
+        <div class="hero-eyebrow">$ spring-gen --version &rarr; spring-gen 0.1.0</div>
+        <h1>Spring-Gen CLI Documentation</h1>
+        <p>
+          <code>spring-gen</code> is a command-line tool that generates production-ready Spring Boot Maven
+          applications using Spring Initializr, optionally layering in enterprise defaults: MySQL + Flyway,
+          stateless JWT Security, OpenAPI / Swagger UI, Docker, and GitHub Actions CI.
+        </p>
+        <div class="stack-chips">
+          <span class="chip">Java 25</span>
+          <span class="chip">Spring Boot 4.0.0</span>
+          <span class="chip">Maven</span>
+          <span class="chip">CLI v0.1.0</span>
+        </div>
+      </section>
+
+      <section id="prerequisites" class="doc-section" data-title="1. Prerequisites">
+        <h2>1. Prerequisites</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Java 25+</strong> (<code>java -version</code>)</td>
+                <td>Required to run <code>spring-gen</code> and generated Spring Boot 4 projects</td>
+              </tr>
+              <tr>
+                <td><strong>Docker</strong> <em>(optional)</em></td>
+                <td>Required only if running projects generated with <code>--docker</code></td>
+              </tr>
+              <tr>
+                <td><strong>Maven</strong> <em>(optional)</em></td>
+                <td>Only needed to build <code>spring-gen</code> from source; generated apps include the Maven Wrapper (<code>./mvnw</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="installation" class="doc-section" data-title="2. Installation">
+        <h2>2. Installation</h2>
+        <p>Choose your preferred installation method below, then open a new terminal to verify.</p>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist">
+            <button class="tab-btn" role="tab" aria-selected="true" data-tab="win">Windows (PowerShell)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="unix">macOS / Linux</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="jar">Downloaded JAR</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="source">Build from Source</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="win">
+            <p><strong>Option A (Recommended):</strong> One-line PowerShell installer:</p>
+            <div class="code-block">
+              <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>irm https://github.com/04Himanshu/spring-gen-cli/releases/latest/download/install.ps1 | iex</code></pre>
+            </div>
+            <div class="callout warn">
+              <strong>Older Windows / PowerShell 5.1 note:</strong> If you see <code>The connection was closed unexpectedly</code>, enable TLS 1.2 first:
+              <div class="code-block">
+                <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+                <pre><code>[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm https://github.com/04Himanshu/spring-gen-cli/releases/latest/download/install.ps1 | iex</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="unix">
+            <p><strong>Option A (Recommended):</strong> One-line shell installer:</p>
+            <div class="code-block">
+              <div class="code-header"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>curl -fsSL https://github.com/04Himanshu/spring-gen-cli/releases/latest/download/install.sh | sh</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="jar">
+            <p><strong>Option B:</strong> Download <code>spring-gen.jar</code> from GitHub Releases and run the self-installer:</p>
+            <div class="code-block">
+              <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>java -jar spring-gen.jar install</code></pre>
+            </div>
+            <p>This copies <code>spring-gen.jar</code> and creates an OS launcher (<code>spring-gen.cmd</code> on Windows, <code>spring-gen</code> on macOS/Linux) in <code>~/.spring-gen/bin</code> and adds it to your user <code>PATH</code>.</p>
+          </div>
+
+          <div class="tab-panel" data-panel="source">
+            <p><strong>Option C:</strong> Clone, package with Maven, and run the self-installer:</p>
+            <div class="code-block">
+              <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>git clone https://github.com/04Himanshu/spring-gen-cli.git
+cd spring-gen-cli
+mvn clean package
+java -jar target/spring-gen.jar install</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <h3>Verify Installation</h3>
+        <p>Open a <strong>new terminal</strong> (so the updated <code>PATH</code> is loaded) and run:</p>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen --version</code></pre>
+        </div>
+        <p>Expected output: <code>spring-gen 0.1.0</code></p>
+      </section>
+
+      <section id="user-guide" class="doc-section" data-title="3. Step-by-Step User Guide">
+        <h2>3. Step-by-Step User Guide</h2>
+
+        <h3>Step 1: Discover Dependency IDs</h3>
+        <p>Query valid Spring Initializr dependency IDs (cached locally for 24 hours in <code>~/.spring-gen/cache/initializr-metadata.json</code>):</p>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code># List all available dependencies
+spring-gen deps
+
+# Filter by keyword
+spring-gen deps postgres
+spring-gen deps security
+spring-gen deps kafka</code></pre>
+        </div>
+
+        <h3>Step 2: Generate a Spring Boot Application</h3>
+        <p>By default, <code>spring-gen create</code> includes <code>web</code>, <code>actuator</code>, and <code>validation</code> dependencies.</p>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code># 1. Basic app with custom dependencies
+spring-gen create myapp -d data-jpa,postgresql,lombok
+
+# 2. Minimal app (only your specified dependencies, no defaults)
+spring-gen create myapp -d web,lombok --minimal
+
+# 3. Full enterprise stack (MySQL + Flyway, JWT, Docker, Swagger, CI)
+spring-gen create myapp --mysql --jwt --docker --swagger --ci
+
+# 4. Custom group ID, Java/Boot version, and output directory
+spring-gen create myapp -g com.acme -j 25 -b 4.0.0 -o D:\Projects -d web,lombok</code></pre>
+        </div>
+
+        <h3>Step 3: Run Your Generated Application</h3>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>cd myapp
+./mvnw spring-boot:run</code></pre>
+        </div>
+        <p>If generated with <code>--docker</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>cd myapp
+docker compose up --build</code></pre>
+        </div>
+        <div class="callout">
+          <strong>Swagger UI:</strong> If generated with <code>--swagger</code>, open <code>http://localhost:8080/swagger-ui/index.html</code> once the app starts.
+        </div>
+
+        <h3>Step 4: Upgrade <code>spring-gen</code></h3>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen upgrade</code></pre>
+        </div>
+      </section>
+
+      <section id="command-builder" class="doc-section" data-title="Interactive Command Builder">
+        <h2>Interactive Command Builder</h2>
+        <p>Configure your project options and enterprise flags to generate a ready-to-run <code>spring-gen create</code> command.</p>
+
+        <div class="builder-card">
+          <div class="builder-grid">
+            <div class="field">
+              <label for="cbProject">Project Name</label>
+              <input id="cbProject" type="text" value="myapp" />
+            </div>
+            <div class="field">
+              <label for="cbGroup">Group ID (<code>-g</code>)</label>
+              <input id="cbGroup" type="text" value="com.devata" />
+            </div>
+            <div class="field">
+              <label for="cbJava">Java Version (<code>-j</code>)</label>
+              <input id="cbJava" type="text" value="25" />
+            </div>
+            <div class="field">
+              <label for="cbBoot">Spring Boot (<code>-b</code>)</label>
+              <input id="cbBoot" type="text" value="4.0.0" />
+            </div>
+            <div class="field">
+              <label for="cbOutput">Output Dir (<code>-o</code>)</label>
+              <input id="cbOutput" type="text" value="." />
+            </div>
+            <div class="field">
+              <label for="cbDeps">Dependencies (<code>-d</code>)</label>
+              <input id="cbDeps" type="text" placeholder="e.g. data-jpa,lombok" />
+            </div>
+          </div>
+
+          <div class="flag-toggles">
+            <label class="flag-pill"><input type="checkbox" data-flag="--minimal" /> --minimal</label>
+            <label class="flag-pill"><input type="checkbox" data-flag="--mysql" /> --mysql</label>
+            <label class="flag-pill"><input type="checkbox" data-flag="--jwt" /> --jwt</label>
+            <label class="flag-pill"><input type="checkbox" data-flag="--docker" /> --docker</label>
+            <label class="flag-pill"><input type="checkbox" data-flag="--swagger" /> --swagger</label>
+            <label class="flag-pill"><input type="checkbox" data-flag="--ci" /> --ci</label>
+          </div>
+
+          <div class="code-block" style="margin-bottom: 0;">
+            <div class="code-header"><span>generated command</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code id="cbOutputCmd">spring-gen create myapp</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="enterprise-flags" class="doc-section" data-title="4. Enterprise Flags">
+        <h2>4. What Each Enterprise Flag Generates</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>Dependencies &amp; Files Added</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--mysql</code></td>
+                <td>Adds <code>data-jpa</code>, <code>mysql</code>, <code>flyway</code> dependencies and merges MySQL/Flyway config into <code>src/main/resources/application.yml</code></td>
+              </tr>
+              <tr>
+                <td><code>--jwt</code></td>
+                <td>Adds <code>security</code> dependency and generates <code>config/SecurityConfig.java</code> with stateless JWT configuration</td>
+              </tr>
+              <tr>
+                <td><code>--swagger</code></td>
+                <td>Adds <code>org.springdoc:springdoc-openapi-starter-webmvc-ui</code> (<code>3.2.0</code>) to <code>pom.xml</code> and generates <code>config/OpenApiConfig.java</code></td>
+              </tr>
+              <tr>
+                <td><code>--docker</code></td>
+                <td>Generates multi-stage <code>Dockerfile</code> and <code>docker-compose.yml</code></td>
+              </tr>
+              <tr>
+                <td><code>--ci</code></td>
+                <td>Generates <code>.github/workflows/ci.yml</code> GitHub Actions CI workflow</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cmd-root" class="doc-section" data-title="5. CLI Reference — Root">
+        <h2>5. Complete CLI Command Reference</h2>
+        <h3>Root Command</h3>
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen [-hV] [COMMAND]</code></pre>
+        </div>
+        <ul>
+          <li><code>-h</code>, <code>--help</code> — Show help message and exit.</li>
+          <li><code>-V</code>, <code>--version</code> — Print version information and exit.</li>
+        </ul>
+      </section>
+
+      <section id="cmd-create" class="doc-section" data-title="spring-gen create">
+        <h3><code>spring-gen create</code></h3>
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen create &lt;projectName&gt; [options]</code></pre>
+        </div>
+        <p><strong>Positional Parameter:</strong> <code>&lt;projectName&gt;</code> — Name of the project and target directory.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Description</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-g</code>, <code>--group=&lt;groupId&gt;</code></td><td>Maven <code>groupId</code></td><td><code>com.devata</code></td></tr>
+              <tr><td><code>-j</code>, <code>--java=&lt;javaVersion&gt;</code></td><td>Java version</td><td><code>25</code></td></tr>
+              <tr><td><code>-b</code>, <code>--boot=&lt;springBootVersion&gt;</code></td><td>Spring Boot version</td><td><code>4.0.0</code></td></tr>
+              <tr><td><code>-o</code>, <code>--output=&lt;outputDir&gt;</code></td><td>Parent directory to generate the project in</td><td><code>.</code></td></tr>
+              <tr><td><code>-d</code>, <code>--deps</code>, <code>--dependencies=&lt;ids&gt;</code></td><td>Comma-separated Spring Initializr dependency IDs</td><td>—</td></tr>
+              <tr><td><code>--minimal</code></td><td>Skip default dependencies (<code>web</code>, <code>actuator</code>, <code>validation</code>)</td><td><code>false</code></td></tr>
+              <tr><td><code>--mysql</code></td><td>Include MySQL, Spring Data JPA, and Flyway migrations</td><td><code>false</code></td></tr>
+              <tr><td><code>--jwt</code></td><td>Include Spring Security with stateless JWT authentication</td><td><code>false</code></td></tr>
+              <tr><td><code>--docker</code></td><td>Include multi-stage <code>Dockerfile</code> and <code>docker-compose.yml</code></td><td><code>false</code></td></tr>
+              <tr><td><code>--swagger</code></td><td>Include OpenAPI / Swagger UI configuration</td><td><code>false</code></td></tr>
+              <tr><td><code>--ci</code></td><td>Include GitHub Actions CI workflow</td><td><code>false</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cmd-deps" class="doc-section" data-title="spring-gen deps">
+        <h3><code>spring-gen deps</code></h3>
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen deps [keyword]</code></pre>
+        </div>
+        <p><code>[keyword]</code> — Optional filter matching dependency ID, name, or description.</p>
+      </section>
+
+      <section id="cmd-install" class="doc-section" data-title="spring-gen install">
+        <h3><code>spring-gen install</code></h3>
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen install [--dir=&lt;installDir&gt;] [--skip-path]</code></pre>
+        </div>
+        <ul>
+          <li><code>--dir=&lt;installDir&gt;</code> — Target installation directory (default: <code>~/.spring-gen/bin</code>).</li>
+          <li><code>--skip-path</code> — Skip updating the user <code>PATH</code> environment variable.</li>
+        </ul>
+      </section>
+
+      <section id="cmd-upgrade" class="doc-section" data-title="spring-gen upgrade">
+        <h3><code>spring-gen upgrade</code></h3>
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen upgrade [--url=&lt;downloadUrl&gt;] [--dir=&lt;installDir&gt;]</code></pre>
+        </div>
+        <ul>
+          <li><code>--url=&lt;downloadUrl&gt;</code> — Release JAR download URL (default: <code>https://github.com/04Himanshu/spring-gen-cli/releases/latest/download/spring-gen.jar</code>).</li>
+          <li><code>--dir=&lt;installDir&gt;</code> — Target installation directory (default: <code>~/.spring-gen/bin</code>).</li>
+        </ul>
+      </section>
+
+      <section id="cmd-template" class="doc-section" data-title="spring-gen template (Phase 2)">
+        <h3><code>spring-gen template</code> <span class="badge-phase">Phase 2 Preview</span></h3>
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen template &lt;list | install &lt;templateName&gt; | update&gt;</code></pre>
+        </div>
+        <ul>
+          <li><code>list</code> — List available built-in and registry templates.</li>
+          <li><code>install &lt;templateName&gt;</code> — Install a template from the central registry (Phase 2).</li>
+          <li><code>update</code> — Update locally cached templates from the central registry (Phase 2).</li>
+        </ul>
+      </section>
+
+      <section id="troubleshooting" class="doc-section" data-title="6. Troubleshooting">
+        <h2>6. Troubleshooting</h2>
+        <div class="callout warn">
+          <strong><code>spring-gen</code> is not recognized after install:</strong> Close and reopen your terminal so the updated user <code>PATH</code> (<code>~/.spring-gen/bin</code>) takes effect.
+        </div>
+        <div class="callout warn">
+          <strong>PowerShell <code>irm</code> connection closed error (Windows):</strong> Run <code>[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12</code> before <code>irm</code>, or use PowerShell 7+.
+        </div>
+        <div class="callout">
+          <strong>Target directory already exists:</strong> <code>spring-gen create</code> will not overwrite an existing folder; choose a new <code>&lt;projectName&gt;</code> or output directory with <code>-o</code>.
+        </div>
+      </section>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <ul id="tocList" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    Spring-Gen CLI v0.1.0 Documentation &middot; Java 25 &middot; Spring Boot 4.0.0 &middot; Maven
+  </footer>
+</body>
+</html>
