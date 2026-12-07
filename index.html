@@ -103,6 +103,7 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="#cmd-root">Root Command</a></li>
           <li><a class="nav-link" href="#cmd-create">spring-gen create</a></li>
+          <li><a class="nav-link" href="#cmd-add">spring-gen add</a></li>
           <li><a class="nav-link" href="#cmd-deps">spring-gen deps</a></li>
           <li><a class="nav-link" href="#cmd-install">spring-gen install</a></li>
           <li><a class="nav-link" href="#cmd-upgrade">spring-gen upgrade</a></li>
@@ -422,6 +423,98 @@ docker compose up --build</code></pre>
               <tr><td><code>--ci</code></td><td>Include GitHub Actions CI workflow</td><td><code>false</code></td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section id="cmd-add" class="doc-section" data-title="spring-gen add">
+        <h3><code>spring-gen add</code> — Add Dependencies to an Existing Project</h3>
+        <p>
+          Add Spring Initializr dependencies to an already-generated Maven project without recreating it.
+          <code>spring-gen add</code> validates dependency IDs, resolves their Maven coordinates
+          (<code>groupId</code>, <code>artifactId</code>, <code>scope</code>, and <code>optional</code> flag)
+          for your project's Spring Boot version, and injects them into <code>pom.xml</code> while preserving
+          existing formatting and skipping duplicates.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen add &lt;dependencies&gt;... [options]
+spring-gen add ls [keyword]
+spring-gen add --list [keyword]</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter / Option</th>
+                <th>Description</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;dependencies&gt;</code></td>
+                <td>One or more Spring Initializr dependency IDs (comma- or space-separated), or <code>ls</code> to list all</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>-l</code>, <code>--list</code></td>
+                <td>List available Spring Initializr dependency IDs (optionally pass a keyword to filter)</td>
+                <td><code>false</code></td>
+              </tr>
+              <tr>
+                <td><code>-d</code>, <code>--dir=&lt;projectDir&gt;</code></td>
+                <td>Project directory containing <code>pom.xml</code></td>
+                <td><code>.</code> (current directory)</td>
+              </tr>
+              <tr>
+                <td><code>-b</code>, <code>--boot=&lt;springBootVersion&gt;</code></td>
+                <td>Override Spring Boot version used to resolve dependencies</td>
+                <td>Auto-detected from <code>pom.xml</code> (or <code>4.0.0</code>)</td>
+              </tr>
+              <tr>
+                <td><code>-h</code>, <code>--help</code></td>
+                <td>Show help message and exit</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>-V</code>, <code>--version</code></td>
+                <td>Print version information and exit</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>examples</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code># 1. Add a single dependency in the current project
+spring-gen add lombok
+
+# 2. Add multiple dependencies (comma- or space-separated)
+spring-gen add data-jpa,postgresql,lombok
+spring-gen add kafka redis
+
+# 3. Target a project in another directory
+spring-gen add security --dir D:\Projects\myapp
+
+# 4. Override the Spring Boot version
+spring-gen add data-mongodb --boot 4.0.0
+
+# 5. List or search available dependency IDs
+spring-gen add ls
+spring-gen add --list
+spring-gen add ls postgres
+spring-gen add --list security</code></pre>
+        </div>
+
+        <p><strong>After Adding Dependencies:</strong> Download the newly added dependencies or restart your application:</p>
+        <div class="code-block">
+          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>./mvnw dependency:resolve
+# or
+./mvnw spring-boot:run</code></pre>
         </div>
       </section>
 
