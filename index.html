@@ -386,19 +386,29 @@ docker compose up --build</code></pre>
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
           <pre><code>spring-gen [-hV] [COMMAND]</code></pre>
         </div>
-        <ul>
-          <li><code>-h</code>, <code>--help</code> — Show help message and exit.</li>
-          <li><code>-V</code>, <code>--version</code> — Print version information and exit.</li>
-        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-h</code>, <code>--help</code></td><td>Show help message and exit</td></tr>
+              <tr><td><code>-V</code>, <code>--version</code></td><td>Print version information (<code>spring-gen 0.1.0</code>) and exit</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="cmd-create" class="doc-section" data-title="spring-gen create">
-        <h3><code>spring-gen create</code></h3>
+        <h3><code>spring-gen create</code> — Generate a New Spring Boot Project</h3>
         <div class="code-block">
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code>spring-gen create &lt;projectName&gt; [options]</code></pre>
+          <pre><code>spring-gen create &lt;name&gt; [options]</code></pre>
         </div>
-        <p><strong>Positional Parameter:</strong> <code>&lt;projectName&gt;</code> — Name of the project and target directory.</p>
+        <p><strong>Positional Parameter:</strong> <code>&lt;name&gt;</code> — Name of the project and target directory.</p>
 
         <div class="table-wrap">
           <table>
@@ -411,9 +421,9 @@ docker compose up --build</code></pre>
             </thead>
             <tbody>
               <tr><td><code>-g</code>, <code>--group=&lt;groupId&gt;</code></td><td>Maven <code>groupId</code></td><td><code>com.devata</code></td></tr>
-              <tr><td><code>-j</code>, <code>--java=&lt;javaVersion&gt;</code></td><td>Java version</td><td><code>25</code></td></tr>
-              <tr><td><code>-b</code>, <code>--boot=&lt;springBootVersion&gt;</code></td><td>Spring Boot version</td><td><code>4.0.0</code></td></tr>
-              <tr><td><code>-o</code>, <code>--output=&lt;outputDir&gt;</code></td><td>Parent directory to generate the project in</td><td><code>.</code></td></tr>
+              <tr><td><code>-j</code>, <code>--java=&lt;version&gt;</code></td><td>Java version</td><td><code>25</code></td></tr>
+              <tr><td><code>-b</code>, <code>--boot=&lt;version&gt;</code></td><td>Spring Boot version</td><td><code>4.0.0</code></td></tr>
+              <tr><td><code>-o</code>, <code>--output=&lt;dir&gt;</code></td><td>Parent directory to generate the project in</td><td><code>.</code></td></tr>
               <tr><td><code>-d</code>, <code>--deps</code>, <code>--dependencies=&lt;ids&gt;</code></td><td>Comma-separated Spring Initializr dependency IDs</td><td>—</td></tr>
               <tr><td><code>--minimal</code></td><td>Skip default dependencies (<code>web</code>, <code>actuator</code>, <code>validation</code>)</td><td><code>false</code></td></tr>
               <tr><td><code>--mysql</code></td><td>Include MySQL, Spring Data JPA, and Flyway migrations</td><td><code>false</code></td></tr>
@@ -424,21 +434,26 @@ docker compose up --build</code></pre>
             </tbody>
           </table>
         </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>examples</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen create myapp -d data-jpa,postgresql,lombok
+spring-gen create myapp --mysql --jwt --docker --swagger --ci
+spring-gen create myapp -d web,lombok --minimal -o D:\Projects</code></pre>
+        </div>
       </section>
 
       <section id="cmd-add" class="doc-section" data-title="spring-gen add">
         <h3><code>spring-gen add</code> — Add Dependencies to an Existing Project</h3>
         <p>
-          Add Spring Initializr dependencies to an already-generated Maven project without recreating it.
-          <code>spring-gen add</code> validates dependency IDs, resolves their Maven coordinates
-          (<code>groupId</code>, <code>artifactId</code>, <code>scope</code>, and <code>optional</code> flag)
-          for your project's Spring Boot version, and injects them into <code>pom.xml</code> while preserving
-          existing formatting and skipping duplicates.
+          Adds Spring Initializr dependencies to an existing <code>pom.xml</code> (preserving formatting and
+          skipping duplicates), then automatically runs <code>./mvnw dependency:resolve</code> (or
+          <code>mvnw.cmd dependency:resolve</code> on Windows).
         </p>
 
         <div class="code-block">
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code>spring-gen add &lt;dependencies&gt;... [options]
+          <pre><code>spring-gen add &lt;deps&gt;... [options]
 spring-gen add ls [keyword]
 spring-gen add --list [keyword]</code></pre>
         </div>
@@ -454,34 +469,29 @@ spring-gen add --list [keyword]</code></pre>
             </thead>
             <tbody>
               <tr>
-                <td><code>&lt;dependencies&gt;</code></td>
+                <td><code>&lt;deps&gt;</code></td>
                 <td>One or more Spring Initializr dependency IDs (comma- or space-separated), or <code>ls</code> to list all</td>
                 <td>—</td>
               </tr>
               <tr>
                 <td><code>-l</code>, <code>--list</code></td>
-                <td>List available Spring Initializr dependency IDs (optionally pass a keyword to filter)</td>
+                <td>List available Spring Initializr dependency IDs (optionally filter by keyword)</td>
                 <td><code>false</code></td>
               </tr>
               <tr>
-                <td><code>-d</code>, <code>--dir=&lt;projectDir&gt;</code></td>
+                <td><code>-d</code>, <code>--dir=&lt;dir&gt;</code></td>
                 <td>Project directory containing <code>pom.xml</code></td>
-                <td><code>.</code> (current directory)</td>
+                <td><code>.</code></td>
               </tr>
               <tr>
-                <td><code>-b</code>, <code>--boot=&lt;springBootVersion&gt;</code></td>
-                <td>Override Spring Boot version used to resolve dependencies</td>
+                <td><code>-b</code>, <code>--boot=&lt;version&gt;</code></td>
+                <td>Override Spring Boot version</td>
                 <td>Auto-detected from <code>pom.xml</code> (or <code>4.0.0</code>)</td>
               </tr>
               <tr>
-                <td><code>-h</code>, <code>--help</code></td>
-                <td>Show help message and exit</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td><code>-V</code>, <code>--version</code></td>
-                <td>Print version information and exit</td>
-                <td>—</td>
+                <td><code>--no-resolve</code></td>
+                <td>Skip running <code>dependency:resolve</code> after updating <code>pom.xml</code></td>
+                <td><code>false</code></td>
               </tr>
             </tbody>
           </table>
@@ -489,79 +499,126 @@ spring-gen add --list [keyword]</code></pre>
 
         <div class="code-block">
           <div class="code-header"><span>examples</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Add a single dependency in the current project
-spring-gen add lombok
-
-# 2. Add multiple dependencies (comma- or space-separated)
+          <pre><code>spring-gen add lombok
 spring-gen add data-jpa,postgresql,lombok
 spring-gen add kafka redis
-
-# 3. Target a project in another directory
 spring-gen add security --dir D:\Projects\myapp
-
-# 4. Override the Spring Boot version
-spring-gen add data-mongodb --boot 4.0.0
-
-# 5. List or search available dependency IDs
 spring-gen add ls
-spring-gen add --list
-spring-gen add ls postgres
-spring-gen add --list security</code></pre>
-        </div>
-
-        <p><strong>After Adding Dependencies:</strong> Download the newly added dependencies or restart your application:</p>
-        <div class="code-block">
-          <div class="code-header"><span>shell</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code>./mvnw dependency:resolve
-# or
-./mvnw spring-boot:run</code></pre>
+spring-gen add --list postgres</code></pre>
         </div>
       </section>
 
       <section id="cmd-deps" class="doc-section" data-title="spring-gen deps">
-        <h3><code>spring-gen deps</code></h3>
+        <h3><code>spring-gen deps</code> — List / Search Dependencies</h3>
         <div class="code-block">
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
           <pre><code>spring-gen deps [keyword]</code></pre>
         </div>
-        <p><code>[keyword]</code> — Optional filter matching dependency ID, name, or description.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>[keyword]</code></td><td>Optional keyword to filter by ID, name, or description</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>examples</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen deps
+spring-gen deps postgres
+spring-gen deps security</code></pre>
+        </div>
       </section>
 
       <section id="cmd-install" class="doc-section" data-title="spring-gen install">
-        <h3><code>spring-gen install</code></h3>
+        <h3><code>spring-gen install</code> — Install Globally</h3>
+        <p>
+          Copies <code>spring-gen.jar</code> into <code>~/.spring-gen/bin</code>, creates an OS launcher
+          (<code>spring-gen.cmd</code> / <code>spring-gen</code>), and adds it to your user <code>PATH</code>.
+        </p>
         <div class="code-block">
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code>spring-gen install [--dir=&lt;installDir&gt;] [--skip-path]</code></pre>
+          <pre><code>spring-gen install [options]</code></pre>
         </div>
-        <ul>
-          <li><code>--dir=&lt;installDir&gt;</code> — Target installation directory (default: <code>~/.spring-gen/bin</code>).</li>
-          <li><code>--skip-path</code> — Skip updating the user <code>PATH</code> environment variable.</li>
-        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Description</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--dir=&lt;dir&gt;</code></td><td>Target installation directory</td><td><code>~/.spring-gen/bin</code></td></tr>
+              <tr><td><code>--skip-path</code>, <code>--no-path</code></td><td>Skip updating the user <code>PATH</code> environment variable</td><td><code>false</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>examples</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>java -jar spring-gen.jar install
+java -jar spring-gen.jar install --dir D:\Tools\spring-gen
+java -jar spring-gen.jar install --no-path</code></pre>
+        </div>
       </section>
 
       <section id="cmd-upgrade" class="doc-section" data-title="spring-gen upgrade">
-        <h3><code>spring-gen upgrade</code></h3>
+        <h3><code>spring-gen upgrade</code> — Upgrade Global Installation</h3>
+        <p>Downloads the latest <code>spring-gen.jar</code> from GitHub Releases and updates your global installation.</p>
         <div class="code-block">
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code>spring-gen upgrade [--url=&lt;downloadUrl&gt;] [--dir=&lt;installDir&gt;]</code></pre>
+          <pre><code>spring-gen upgrade [options]</code></pre>
         </div>
-        <ul>
-          <li><code>--url=&lt;downloadUrl&gt;</code> — Release JAR download URL (default: <code>https://github.com/04Himanshu/spring-gen-cli/releases/latest/download/spring-gen.jar</code>).</li>
-          <li><code>--dir=&lt;installDir&gt;</code> — Target installation directory (default: <code>~/.spring-gen/bin</code>).</li>
-        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Description</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--url=&lt;url&gt;</code></td><td>Release JAR download URL</td><td><code>https://github.com/04Himanshu/spring-gen-cli/releases/latest/download/spring-gen.jar</code></td></tr>
+              <tr><td><code>--dir=&lt;dir&gt;</code></td><td>Target installation directory</td><td><code>~/.spring-gen/bin</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>examples</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>spring-gen upgrade
+spring-gen upgrade --dir D:\Tools\spring-gen</code></pre>
+        </div>
       </section>
 
       <section id="cmd-template" class="doc-section" data-title="spring-gen template (Phase 2)">
-        <h3><code>spring-gen template</code> <span class="badge-phase">Phase 2 Preview</span></h3>
+        <h3><code>spring-gen template</code> — Manage Templates <span class="badge-phase">Phase 2 Preview</span></h3>
         <div class="code-block">
           <div class="code-header"><span>usage</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code>spring-gen template &lt;list | install &lt;templateName&gt; | update&gt;</code></pre>
+          <pre><code>spring-gen template &lt;subcommand&gt;</code></pre>
         </div>
-        <ul>
-          <li><code>list</code> — List available built-in and registry templates.</li>
-          <li><code>install &lt;templateName&gt;</code> — Install a template from the central registry (Phase 2).</li>
-          <li><code>update</code> — Update locally cached templates from the central registry (Phase 2).</li>
-        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subcommand</th>
+                <th>Alias</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>spring-gen template list</code></td><td><code>ls</code></td><td>List available built-in and registry templates</td></tr>
+              <tr><td><code>spring-gen template install &lt;name&gt;</code></td><td>—</td><td>Install a template from the central registry (Phase 2)</td></tr>
+              <tr><td><code>spring-gen template update</code></td><td>—</td><td>Update locally cached templates from the central registry (Phase 2)</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="troubleshooting" class="doc-section" data-title="6. Troubleshooting">
